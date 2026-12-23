@@ -1,4 +1,4 @@
-# documentation-strings
+# 文件字串（docstring）
 
 def greet(name):
     """這個函式會顯示問候語。"""

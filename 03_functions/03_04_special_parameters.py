@@ -1,4 +1,4 @@
-# special-parameters
+# 特殊參數
 """
 | 符號  | 用途            |
 | --- | ------------- |
@@ -10,18 +10,18 @@ def greet(name, /):
     print(f"Hello {name}")
 
 # greet("Alice")     #✅ 正確
-# greet(name="Bob")  #❌ TypeError: name must be positional-only
+# greet(name="Bob")  #❌ TypeError: 位置參數不能用關鍵字傳入（got some positional-only arguments）
 
 
 def greet2(*, name):
     print(f"Hello {name}")
 
 # greet2(name="Alice") #✅ 正確
-# greet2("Bob")        #❌ TypeError: name must be keyword-only
+# greet2("Bob")        #❌ TypeError: 關鍵字參數不能用位置傳入（takes 0 positional arguments）
 
 def func(a, b, /, c, d=1, *, e, f=2):
     print(a, b, c, d, e, f)
 
 # func(1, 2, 3, d=4, e=5, f=6)  #✅ 正確
-# func(a=1, b=2, c=3, e=5)      #❌ TypeError: a and b must be positional-only
-# func(1, 2, 3, 4, 5, 6)         #❌ TypeError: e must be keyword-only
+# func(a=1, b=2, c=3, e=5)      #❌ TypeError: a、b 只能用位置傳入（positional-only）
+# func(1, 2, 3, 4, 5, 6)         #❌ TypeError: 位置參數太多（e 必須用關鍵字傳入）

@@ -15,7 +15,7 @@ print(isinstance(c, Parent))  # True
 print(issubclass(c.__class__, Parent))  # True
 
 
-# multiple-inheritance
+# 多重繼承（multiple inheritance）
 class A:
     def method(self):
         print("A method")

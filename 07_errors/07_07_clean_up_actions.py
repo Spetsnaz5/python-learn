@@ -3,7 +3,6 @@ for x in range(10):
         if x == 5:
             raise ValueError("An error occurred at x = 5")
         elif x == 8:
-            #pass
             break
         print(f"Processing {x}")
     except ValueError as e:

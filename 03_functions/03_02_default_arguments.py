@@ -1,4 +1,4 @@
-# default-argument-values 
+# 預設參數值
 def ask_ok(prompt, retries=4, reminder='Please try again!'):
     while True:
         reply = input(prompt)
@@ -11,9 +11,9 @@ def ask_ok(prompt, retries=4, reminder='Please try again!'):
             raise ValueError('invalid user response')
         print(reminder)
 
-#只給必要引數
+# 只給必要引數
 ask_ok('Do you really want to quit?')
-#給予一個選擇性引數
+# 給予一個選擇性引數
 ask_ok('OK to overwrite the file?', 2)
-#給予所有引數
+# 給予所有引數
 ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')

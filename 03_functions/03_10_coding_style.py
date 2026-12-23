@@ -1,4 +1,4 @@
-# intermezzo-coding-style
+# 程式碼風格（PEP 8）
 """
 PEP 8 — Python 官方程式碼風格指南重點
 
@@ -57,4 +57,4 @@ def good_append(item, target=None):  # ✅ 用 None 當哨兵
     return target
 
 print(good_append(1))  # [1]
-print(good_append(2))  # [1]
+print(good_append(2))  # [2]

@@ -57,12 +57,12 @@
 | [07_02_exceptions.py](07_errors/07_02_exceptions.py) | 例外總覽與常見型別 |
 | [07_03_handling_exceptions.py](07_errors/07_03_handling_exceptions.py) | `try`/`except`/`else`/`finally` |
 | [07_04_raising_exceptions.py](07_errors/07_04_raising_exceptions.py) | `raise` |
-| [07_05_exception_chaining.py](07_errors/07_05_exception_chaining.py) | 例外鏈（`raise ... from ...`）|
+| [07_05_exception_chaining.py](07_errors/07_05_exception_chaining.py) | 例外鏈（`raise ... from ...`） |
 | [07_06_user_defined_exceptions.py](07_errors/07_06_user_defined_exceptions.py) | 自訂例外類別 |
 | [07_07_clean_up_actions.py](07_errors/07_07_clean_up_actions.py) | `finally` 清理動作 |
 | [07_08_predefined_clean_up.py](07_errors/07_08_predefined_clean_up.py) | `with` 與 context manager |
 | [07_09_multiple_exceptions.py](07_errors/07_09_multiple_exceptions.py) | 多重例外 |
-| [07_10_exception_notes.py](07_errors/07_10_exception_notes.py) | `add_note()`（3.11+）|
+| [07_10_exception_notes.py](07_errors/07_10_exception_notes.py) | `add_note()`（3.11+） |
 
 ### 08. 物件導向（OOP）
 | 檔案 | 主題 |
@@ -104,4 +104,4 @@
 python 02_controlflow/02_01_if_statements.py
 ```
 
-建議使用 Python 3.11 以上版本（部份語法如 `match` 需 3.10+、`exception notes` 需 3.11+）。
+建議使用 Python 3.11 以上版本（`match` 需 3.10+，`add_note()` 需 3.11+）。

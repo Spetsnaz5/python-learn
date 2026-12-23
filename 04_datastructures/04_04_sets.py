@@ -55,5 +55,5 @@ print(a & b)   # 交集：{3}
 print(a - b)   # 差集：{1, 2}
 print(a ^ b)   # 對稱差集：{1, 2, 4, 5}
 
-# set comprehensions
+# 集合推導式（set comprehension）
 a = {x for x in 'abracadabra' if x not in 'abc'} # {'r', 'd'}

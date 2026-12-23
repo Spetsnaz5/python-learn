@@ -7,9 +7,9 @@
 - 函式是「第一類物件」（first-class object），可以被賦值給變數、當參數傳遞、或放進容器。
 """
 
-def fib(n):    # write Fibonacci series less than n
+def fib(n):    # 寫出小於 n 的費波那契數列
     """
-    Print a Fibonacci series less than n.
+    印出小於 n 的費波那契數列。
     """
     a, b = 0, 1
     while a < n:
@@ -17,7 +17,7 @@ def fib(n):    # write Fibonacci series less than n
         a, b = b, a+b
     print()
 
-# Now call the function we just defined:
+# 現在呼叫剛才定義的函式：
 fib(2000)
 
 

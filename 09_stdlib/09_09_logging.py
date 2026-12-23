@@ -29,7 +29,7 @@ log = logging.getLogger("demo")
 
 log.debug("除錯細節：x=%s", 42)
 log.info("程式啟動")
-log.warning("磁碟空間剩 10%%")
+log.warning("磁碟空間剩 10%")
 log.error("連線失敗")
 
 # 記錄例外（自動附 traceback）

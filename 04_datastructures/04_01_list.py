@@ -6,14 +6,14 @@ list 有序、可變動的資料結構，可以儲存任意類型的多個項目
 | `fruits[1:3]`               | 切片從索引 1 到 2      |
 | `fruits.append("orange")`   | 加入元素至最後面       |
 | `fruits.insert(1, "grape")` | 在索引 1 插入元素      |
-| `fruits.extend([1, 2])`     | 將 iterable 加入 list 的尾端|
+| `fruits.extend([1, 2])`     | 將 iterable 加入 list 的尾端 |
 | `fruits.remove("banana")`   | 刪除特定元素（第一個） |
 | `fruits.pop()`              | 移除並回傳最後一個元素 |
 | `fruits.pop(0)`             | 移除並回傳索引 0 的元素 |
 | `fruits.index("cherry")`    | 傳回對應元素的索引位置 |
 | `fruits.count("apple")`     | 計算元素出現次數       |
 | `fruits.reverse()`          | 原地反轉               |
-| `fruits.sort()`             | 原地排序（字母或數字   |
+| `fruits.sort()`             | 原地排序（字母或數字）|
 | `new_list = fruits.copy()`  | 複製一份新的 list      |
 """
 
@@ -34,10 +34,10 @@ b = [3, 4]
 c = a + b
 print(c)  # [1, 2, 3, 4]
 
-# List Comprehensions
+# 列表推導式（list comprehension）
 print([x**2 for x in range(10)])
 
-# List Comprehensions
+# 二維 list 轉置（矩陣）
 matrix = [
     [1, 2, 3, 4],
     [5, 6, 7, 8],

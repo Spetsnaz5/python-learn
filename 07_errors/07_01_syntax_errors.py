@@ -23,7 +23,7 @@ BaseException
 """
 
 # -- 語法錯誤（此行若取消註解，整個檔案會完全不能執行）--
-# while True print('Hello')    # SyntaxError: Missing parentheses
+# while True print('Hello')    # SyntaxError: invalid syntax
 
 # -- 執行期例外 --
 try:

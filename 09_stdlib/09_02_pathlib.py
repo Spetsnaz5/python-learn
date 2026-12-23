@@ -28,7 +28,7 @@ print("檔案內容:", target.read_text(encoding="utf-8"))
 print("父資料夾:", target.parent)
 print("副檔名:", target.suffix, "| 無副檔名:", target.stem)
 
-# 列出 10_stdlib 下所有 .py
+# 列出 09_stdlib 下所有 .py
 for py in here.glob("*.py"):
     print(" -", py.name)
 

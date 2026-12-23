@@ -5,7 +5,7 @@ collections：常用的容器擴充
 - defaultdict    有預設值的 dict
 - deque          雙端佇列（兩端 O(1) 操作）
 - OrderedDict    保留插入順序（3.7+ 後 dict 本身已保留，較少用）
-- namedtuple     具名 tuple（見 09_07）
+- namedtuple     具名 tuple（見 08_07）
 - ChainMap       合併多個 dict 檢視
 """
 

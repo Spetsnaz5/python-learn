@@ -8,7 +8,7 @@ def risky_operation(user_input):
     return 10 / user_input
 
 try:
-    result = risky_operation(int(input("請輸入整數: "))) # 1 0 -1
+    result = risky_operation(int(input("請輸入整數: "))) # 可輸入 1、0、-1 或 abc 測試各種例外
 except TypeError as e:
     print("型別錯誤：", e)
 except (ValueError, ZeroDivisionError) as e:

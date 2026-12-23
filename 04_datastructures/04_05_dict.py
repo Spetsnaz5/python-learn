@@ -19,46 +19,46 @@ dictionary 是一種用來儲存「鍵值對」的資料結構，也稱為 dict�
 | `dict()`                          | 建立空字典                   |
 """
 
-dict = {
+person = {
     "name": "Alice",
     "age": 30,
     "city": "Taipei"
 }
 
-print(dict["name"])  # ➜ Alice
+print(person["name"])  # ➜ Alice
 
 # 使用 .get() 可避免找不到時發生錯誤
-print(dict.get("gender"))       # ➜ None
-print(dict.get("gender", "N/A"))  # ➜ N/A
+print(person.get("gender"))       # ➜ None
+print(person.get("gender", "N/A"))  # ➜ N/A
 
-dict["age"] = 31       # 修改
-dict["gender"] = "F"   # 新增
-print(dict)  # ➜ {'name': 'Alice', 'age': 31, 'city': 'Taipei', 'gender': 'F'}
+person["age"] = 31       # 修改
+person["gender"] = "F"   # 新增
+print(person)  # ➜ {'name': 'Alice', 'age': 31, 'city': 'Taipei', 'gender': 'F'}
 
 # 刪除
-del dict["city"]
-dict.pop("age")
+del person["city"]
+person.pop("age")
 
 # 清空
 # dict.clear()
 
 # 檢查 key 是否存在
-if "name" in dict:
+if "name" in person:
     print("Yes")
 
 # 遍歷
-for key in dict:
-    print(key, dict[key])
+for key in person:
+    print(key, person[key])
 
-for key, value in dict.items():
+for key, value in person.items():
     print(f"{key} ➜ {value}")
     
-# dict 的方法
+# dict() 建構式，用關鍵字參數建立字典
 dict(sape=4139, guido=4127, jack=4098) # ➜ {'sape': 4139, 'guido': 4127, 'jack': 4098}
 
-# dict comprehensions
+# 字典推導式（dict comprehension）
 print({x: x**2 for x in (2, 4, 6)}) # {2: 4, 4: 16, 6: 36}
 
 # 檢查 dict 是否為空
-if not dict:
-    print(dict)
+if not person:
+    print(person)

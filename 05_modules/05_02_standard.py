@@ -25,7 +25,7 @@ Python 「電池內建」（batteries included）。以下是最常用的標準�
 | unittest       | 單元測試                      |
 | typing         | 型別註記                      |
 
-詳細範例見 10_stdlib/ 章節。
+詳細範例見 09_stdlib/ 章節。
 """
 
 import os

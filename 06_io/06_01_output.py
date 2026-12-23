@@ -1,10 +1,10 @@
 
-# formatted-string-literals
+# 格式化字串（f-string）
 user = "Bob"
 
 print(f"Hello, {user}!")
 
-# the-string-format-method
+# str.format() 方法
 name = "Alice"
 age = 30
 

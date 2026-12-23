@@ -22,7 +22,7 @@ print("now   =", now)
 print("today =", today)
 
 # 建立指定時間
-d = datetime(2025, 1, 1, 8, 30)
+d = datetime(2027, 1, 1, 8, 30)
 print("元旦早上:", d)
 
 # 格式化與解析
@@ -32,7 +32,7 @@ print("解析:", parsed)
 
 # timedelta 運算
 print("三天後:", today + timedelta(days=3))
-print("距離元旦:", (d.date() - today).days, "天")
+print("距離 2027 元旦:", (d.date() - today).days, "天")
 
 # 時區（UTC 與本地）
 utc_now = datetime.now(timezone.utc)

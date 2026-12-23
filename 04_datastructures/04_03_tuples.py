@@ -27,7 +27,8 @@ for item in t:
     print(item)
     
 # 為什麼是「不可變」
-t = (1, 2, 3) # t[0] = 100  # ❌ TypeError: 'tuple' object does not support item assignment
+t = (1, 2, 3)
+# t[0] = 100  # ❌ TypeError: 'tuple' object does not support item assignment
 
 # 可包含可變物件
 t = (1, 2, [3, 4])

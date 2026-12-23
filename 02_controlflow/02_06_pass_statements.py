@@ -1,14 +1,14 @@
 """
 pass：什麼事情都不做的「空敘述」。
-用於語法上需要程式碼，但實際上尚未實作的情境，或作為縼找位子用。
-類似：... (Ellipsis) 也常被當縼佈使用。
+用於語法上需要程式碼，但實際上尚未實作的情境，或作為佔位用。
+類似：... (Ellipsis) 也常被當作佔位符使用。
 """
 
-while True:
-   pass  # Busy-wait for keyboard interrupt (Ctrl+C)
+# while True:  # 忙等待示範（會一直執行，故註解掉）
+#    pass  # 忙等待，直到按 Ctrl+C 中斷
 
 class MyEmptyClass:
     pass
 
 def initlog(*args):
-    pass   # Remember to implement this!
+    pass   # 記得實作此函式
