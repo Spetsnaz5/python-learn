@@ -4,7 +4,6 @@
 - hasattr(obj, name)：判斷物件是否有某屬性或方法，回傳 True / False。
 - setattr(obj, name, value)：以字串名稱設定屬性，等同 obj.name = value。
 - vars(obj)：回傳物件的 __dict__（實例屬性字典）；沒有 __dict__ 的物件會報 TypeError。
-PHP 對照：hasattr ≈ property_exists()；setattr ≈ $obj->{$name} = $value；vars ≈ get_object_vars()。
 """
 
 class User:

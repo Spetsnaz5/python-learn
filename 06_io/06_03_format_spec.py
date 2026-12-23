@@ -1,6 +1,5 @@
 # 格式規格（format spec）：f-string 與 format() 共用同一套語法
 # 語法：{值:格式規格}，冒號後面的部分就是格式規格
-# PHP 對照：sprintf('%.2f', $x)、number_format($n)、str_pad() 的功能都可用格式規格完成
 
 pi = 3.14159265
 price = 1234567.891

@@ -12,7 +12,6 @@
 
 字串是不可變的（immutable），以上方法都回傳新字串，原字串不變。
 
-PHP 對照：strtoupper、strtolower、trim、str_replace、str_starts_with、str_ends_with、explode、implode。
 
 執行結果（與下方 print 對應）：
 ```

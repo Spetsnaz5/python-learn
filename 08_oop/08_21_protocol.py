@@ -4,7 +4,6 @@ typing.Protocol：結構化型別（structural typing）對照 ABC
 - ABC：名義型別（nominal typing），必須「明確繼承」才算實作該介面。
 - Protocol：結構化型別，只要方法簽名符合就相容，不需要繼承。
 - @runtime_checkable 的 Protocol 才能配合 isinstance()，且只檢查方法是否存在。
-PHP 對照：ABC ≈ interface + implements；Protocol 較接近 TypeScript 的結構型別，PHP 無直接對應。
 """
 
 from abc import ABC, abstractmethod

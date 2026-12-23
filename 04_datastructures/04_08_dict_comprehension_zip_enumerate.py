@@ -9,7 +9,6 @@
 | `{v: k for k, v in d.items()}`                | 反轉 key 與 value                 |
 | `{i: x for i, x in enumerate(seq, start=1)}`  | 以索引作為 key                    |
 
-PHP 對照：`array_combine($keys, $values)` 約等於 `dict(zip(keys, values))`。
 
 執行結果（與下方 print 對應）：
 ```

@@ -4,7 +4,6 @@ yield from 委派生成器（Delegating Generator）
 - yield from iterable：把工作委派給另一個可迭代物件，逐一產出其元素。
 - 等同於 for x in iterable: yield x，但還能正確傳遞 send() 與子生成器的 return 值。
 - 常用於拆分生成器、扁平化巢狀結構。
-PHP 對照：PHP 7+ 也有 yield from，語法與語意幾乎相同。
 """
 
 def chain_manual(*iterables):

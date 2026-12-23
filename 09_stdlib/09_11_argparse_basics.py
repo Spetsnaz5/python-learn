@@ -1,7 +1,6 @@
 """
 argparse：命令列參數解析
 
-PHP 對照：類似 getopt()，但 argparse 會自動產生 --help 與型別檢查。
 
 重點：
 - add_argument：定義位置參數與選項參數

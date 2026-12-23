@@ -6,7 +6,6 @@
 - __len__：讓 len(obj) 可用。
 - __getitem__：讓 obj[i] 可用，也讓物件可被 for 迭代。
 - __lt__：小於比較，讓 sorted() / min() / max() 能比較物件。
-PHP 對照：__str__ ≈ __toString()；__len__ ≈ Countable::count()；__getitem__ ≈ ArrayAccess::offsetGet()。
 """
 
 class Book:

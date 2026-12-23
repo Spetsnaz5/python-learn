@@ -1,7 +1,6 @@
 """
 asyncio：非同步基礎
 
-PHP 對照：PHP 原生沒有內建事件迴圈（需 ReactPHP / Swoole）。
 Python 內建 asyncio，用 async/await 寫出「等待 I/O 時可切換工作」的程式。
 
 重點：

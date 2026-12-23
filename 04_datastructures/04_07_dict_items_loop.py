@@ -7,7 +7,6 @@
 | `for k, v in d.items()`          | 同時取得 key 與 value（最常用）       |
 | `for i, (k, v) in enumerate(d.items())` | 加上索引                       |
 
-PHP 對照：`foreach ($arr as $k => $v)`，Python 的 `for k, v in d.items()` 是同一個概念。
 
 執行結果（與下方 print 對應）：
 ```

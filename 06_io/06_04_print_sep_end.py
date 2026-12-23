@@ -1,7 +1,6 @@
 # print() 的 sep 與 end 參數
 # sep：多個值之間的分隔字串，預設為一個空白 " "
 # end：print() 最後附加的字串，預設為換行 "\n"
-# PHP 對照：echo 沒有 sep/end 參數，多個值需自己用 . 拼接或用 implode()
 
 print("a", "b", "c")
 print("a", "b", "c", sep="-")
