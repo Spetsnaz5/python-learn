@@ -8,8 +8,12 @@ if / elif / else 條件判斷
 - Tuple/list 可直接整體比較（逐元素）。
 """
 
-# 讀取使用者輸入並轉為整數
-x = int(input("Please enter an integer: "))
+# 讀取使用者輸入並轉為整數；輸入非整數時印出提示後結束
+try:
+    x = int(input("Please enter an integer: "))
+except ValueError:
+    print("輸入的不是整數，程式結束。")
+    raise SystemExit(1)
 
 # if / elif / else：由上而下判斷，第一個為真的分支執行
 # 負數時把 x 改為 0
@@ -22,8 +26,6 @@ elif x == 1:
     print('Single')
 else:
     print('More')
-    
-    
     
 # and / or 為短路求值
 if 1 == 1 and 0 == 0:
