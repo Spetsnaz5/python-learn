@@ -11,7 +11,7 @@ for n in range(2, 10):
         if n % x == 0:
             print(f"{n} = {x} * {n // x}")
             break
-    # 內層沒被 break 才會執行這裡（PHP 無迴圈 else，需以旗標變數模擬）
+    # 內層沒被 break 才會執行這裡
     else:
         # 沒有任何因數被 break 出來 => 質數
         print(n, 'is a prime number')

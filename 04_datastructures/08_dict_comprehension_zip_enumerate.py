@@ -1,72 +1,175 @@
 """
-字典推導式（dict comprehension）搭配 zip() 與 enumerate()
-| 寫法                                          | 說明                              |
-| --------------------------------------------- | --------------------------------- |
-| `{k: v for k, v in pairs}`                    | 基本字典推導式                    |
-| `{x: f(x) for x in seq if cond}`              | 加上條件過濾                      |
-| `{a: b for a, b in zip(keys, values)}`        | 將兩個序列配對成字典              |
-| `dict(zip(keys, values))`                     | 同上的簡寫；長度不同時以最短為準  |
-| `{v: k for k, v in d.items()}`                | 反轉 key 與 value                 |
-| `{i: x for i, x in enumerate(seq, start=1)}`  | 以索引作為 key                    |
+字典推導式（Dictionary Comprehension）搭配 zip() 與 enumerate()
 
+字典推導式可以快速建立字典，並且能搭配條件判斷、zip()、enumerate() 使用。
 
-執行結果（與下方 print 對應）：
-```
-{1: 1, 2: 4, 3: 9}
-{0: 0, 2: 20, 4: 40}
-{'Alice': 88, 'Bob': 95, 'Cindy': 72}
-{'Alice': 88, 'Bob': 95, 'Cindy': 72}
-{'Alice': 0, 'Bob': 1, 'Cindy': 2}
-{1: 'Alice', 2: 'Bob', 3: 'Cindy'}
-1. Alice -> 88
-2. Bob -> 95
-3. Cindy -> 72
-{88: 'Alice', 95: 'Bob', 72: 'Cindy'}
-{'a': 1, 'b': 2}
-```
+常見寫法：
+
+| 寫法                                          | 說明                                  |
+| --------------------------------------------- | ------------------------------------- |
+| `{k: v for k, v in pairs}`                    | 基本字典推導式                        |
+| `{x: f(x) for x in seq if cond}`              | 加上條件過濾                          |
+| `{a: b for a, b in zip(keys, values)}`        | 將兩個序列配對成字典                  |
+| `dict(zip(keys, values))`                     | 同上的簡寫；長度不同時以最短序列為準  |
+| `{v: k for k, v in d.items()}`                | 反轉 key 與 value                     |
+| `{i: x for i, x in enumerate(seq, start=1)}`  | 以索引作為 key                        |
+| `{x: i for i, x in enumerate(seq)}`           | 以元素作為 key、索引作為 value        |
+
+常見函式：
+- zip()：將多個可迭代物件的元素依序配對。
+- enumerate()：遍歷時同時取得索引與元素。
+- dict()：將符合格式的 key-value 配對轉換成字典。
+
+注意事項：
+1. 字典推導式的基本格式為 {key: value for ...}。
+2. 可以在 for 後面加入 if 條件，過濾不符合條件的資料。
+3. zip() 預設以最短的序列為準，多出的元素會被忽略。
+4. enumerate() 預設從索引 0 開始，可以使用 start=1 改成從 1 開始。
+5. 字典的 key 必須唯一且可雜湊，重複的 key 會被後面的資料覆蓋。
+6. 反轉 key 和 value 時，若原本的 value 有重複，反轉後會發生 key 覆蓋。
 """
 
-# 1) 基本字典推導式
-# 字典推導式：一行建立 {數字: 平方}
+# ============================================================
+# 1. 基本字典推導式
+# ============================================================
+
+# 格式：{key: value for 變數 in 可迭代物件}
+# 將 1~3 的數字作為 key，平方結果作為 value
 squares = {x: x ** 2 for x in range(1, 4)}
-print(squares)  # {1: 1, 2: 4, 3: 9}
+print(squares)
 
-# 2) 加上條件過濾
-# 推導式加上 if 條件過濾
+
+# ============================================================
+# 2. 加上條件過濾
+# ============================================================
+
+# if 條件放在 for 後面，只保留符合條件的元素
+# 這裡只保留偶數，並將數字乘以 10 作為 value
 evens = {x: x * 10 for x in range(6) if x % 2 == 0}
-print(evens)  # {0: 0, 2: 20, 4: 40}
+print(evens)
 
-# 3) zip() 將兩個序列配對成字典
-# 兩個平行的 list
+
+# ============================================================
+# 3. 使用 zip() 將兩個序列配對成字典
+# ============================================================
+
+# zip() 將 names 和 scores 相同位置的元素配對
 names = ["Alice", "Bob", "Cindy"]
 scores = [88, 95, 72]
+
 score_map = {n: s for n, s in zip(names, scores)}
-print(score_map)  # {'Alice': 88, 'Bob': 95, 'Cindy': 72}
+print(score_map)
 
-# dict(zip(...)) 是上一行的簡寫
-# dict(zip(...)) 是一行的簡寫
-print(dict(zip(names, scores)))  # {'Alice': 88, 'Bob': 95, 'Cindy': 72}
 
-# enumerate 回傳 (索引, 元素)，此處以索引作為 value
-# 4) enumerate() 取得索引作為 value
+# ============================================================
+# 4. 使用 dict(zip()) 簡化寫法
+# ============================================================
+
+# dict() 可以直接將 zip() 產生的 key-value 配對轉換成字典
+score_map2 = dict(zip(names, scores))
+print(score_map2)
+
+
+# ============================================================
+# 5. 使用 enumerate() 取得索引作為 value
+# ============================================================
+
+# enumerate() 回傳 (索引, 元素)
+# 以 name 作為 key，索引 i 作為 value
 index_map = {name: i for i, name in enumerate(names)}
-print(index_map)  # {'Alice': 0, 'Bob': 1, 'Cindy': 2}
+print(index_map)
 
-# enumerate 的 start=1 讓索引從 1 開始
-# 5) enumerate(start=1) 以 1 作為起始索引
+
+# ============================================================
+# 6. 使用 enumerate(start=1) 以索引作為 key
+# ============================================================
+
+# start=1 讓索引從 1 開始
 numbered = {i: name for i, name in enumerate(names, start=1)}
-print(numbered)  # {1: 'Alice', 2: 'Bob', 3: 'Cindy'}
+print(numbered)
 
-# zip 與 enumerate 可以組合使用
-# 6) zip() 與 enumerate() 同時使用
+
+# ============================================================
+# 7. 組合使用 zip() 與 enumerate()
+# ============================================================
+
+# zip() 先配對姓名與分數，再由 enumerate() 加上索引
+# enumerate(zip(...)) 回傳 (索引, (姓名, 分數))
 for i, (n, s) in enumerate(zip(names, scores), start=1):
     print(f"{i}. {n} -> {s}")
 
-# 反轉 key 與 value
-# 7) 反轉 key 與 value
-inverted = {v: k for k, v in score_map.items()}
-print(inverted)  # {88: 'Alice', 95: 'Bob', 72: 'Cindy'}
 
-# zip 以最短序列為準，多出的元素會被丟棄
-# 8) zip() 以最短的序列為準
-print(dict(zip(["a", "b", "c"], [1, 2])))  # {'a': 1, 'b': 2}
+# ============================================================
+# 8. 反轉字典的 key 與 value
+# ============================================================
+
+# 原本 name 是 key、score 是 value
+# 反轉後 score 變成 key、name 變成 value
+inverted = {v: k for k, v in score_map.items()}
+print(inverted)
+
+
+# ============================================================
+# 9. zip() 以最短的序列為準
+# ============================================================
+
+# names 有 3 個元素，scores 只有 2 個
+# zip() 只會配對前 2 組，多出的元素會被忽略
+short_map = dict(zip(["a", "b", "c"], [1, 2]))
+print(short_map)
+
+
+# ============================================================
+# 10. zip() 與 enumerate() 的差異
+# ============================================================
+
+# zip()：將多個序列相同位置的元素配對
+# enumerate()：同時取得索引與元素
+# enumerate(zip(...))：配對後再取得索引
+
+# zip(a, b)              -> (a元素, b元素)
+# enumerate(a)           -> (索引, 元素)
+# enumerate(zip(a, b))   -> (索引, (a元素, b元素))
+
+
+# ============================================================
+# 11. 字典推導式的基本結構
+# ============================================================
+
+# {key: value for item in iterable if condition}
+#
+# 執行順序：
+# 1. 從可迭代物件取得元素。
+# 2. 判斷是否符合 if 條件（如果有）。
+# 3. 將符合條件的資料組合成 key 和 value。
+# 4. 建立新的字典。
+
+
+# ============================================================
+# 12. 反轉字典時的重複 value 問題
+# ============================================================
+
+# 字典的 key 必須唯一
+# 反轉後若 value 重複，後面的資料會覆蓋前面的資料
+data = {"Alice": 90, "Bob": 90}
+
+inverted_data = {v: k for k, v in data.items()}
+print(inverted_data)
+
+
+# ============================================================
+# 13. 記憶重點
+# ============================================================
+
+# {key: value for ...}：快速建立字典
+# if：過濾不需要的資料
+# zip()：多個序列配對
+# enumerate()：取得索引與元素
+# dict(zip(...))：快速將兩個序列轉成字典
+# {v: k for k, v in d.items()}：反轉字典
+#
+# 注意：
+# 1. zip() 預設以最短序列為準。
+# 2. enumerate() 預設從 0 開始。
+# 3. 字典 key 必須唯一且可雜湊。
+# 4. 反轉字典時，重複 value 會造成資料覆蓋。

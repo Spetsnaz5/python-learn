@@ -33,7 +33,7 @@ print(http_error(status))
 
 
 # 「拆解」模式範例
-# 結構化模式：拆解 point 的結構並比對（PHP 無直接對應，可近似用 list 解構）
+# 結構化模式：拆解 point 的結構並比對
 def describe(point):
     match point:
         case (0, 0):

@@ -1,83 +1,292 @@
 """
-字串常用方法：upper()、lower()、strip()、replace()、startswith()、endswith()、split()、join()
-| 方法                         | 說明                                         |
-| ---------------------------- | -------------------------------------------- |
-| `s.upper()` / `s.lower()`    | 轉大寫 / 小寫（回傳新字串）                  |
-| `s.strip()`                  | 去除頭尾空白（也可指定字元，如 `strip("x")`）|
-| `s.replace(old, new, n)`     | 取代字串，n 可限制取代次數                   |
-| `s.startswith(x)`            | 是否以 x 開頭（x 可為 tuple）                |
-| `s.endswith(x)`              | 是否以 x 結尾（x 可為 tuple）                |
-| `s.split(sep, maxsplit)`     | 依分隔字元切成 list；不給 sep 則依空白切     |
-| `sep.join(list)`             | 用 sep 把 list 內字串接起來                  |
+字串常用方法：upper()、lower()、title()、strip()、replace()、
+startswith()、endswith()、split()、join()
 
-字串是不可變的（immutable），以上方法都回傳新字串，原字串不變。
+Python 字串（str）提供許多內建方法，可以用來處理大小寫、
+清除空白、取代內容、判斷開頭與結尾，以及切割和組合字串。
 
+常見方法：
 
-執行結果（與下方 print 對應）：
-```
-'Hello, Python World!  '
-Hello, Python World!
-HELLO, PYTHON WORLD!
-hello, python world!
-Hello, Python Taipei!
-HeLLo, Python World!
-True
-True
-False
-['Hello', 'Python World!']
-['a', 'b', 'c']
-['a', 'b', '', 'c']
-['a', 'b,c']
-Python is fun
-Python-is-fun
-1,2,3
-['Alice', 'Bob', 'Cindy']
-hi
-```
+| 方法                              | 說明                                              |
+| --------------------------------- | ------------------------------------------------- |
+| `s.upper()`                       | 將字串轉換成大寫                                  |
+| `s.lower()`                       | 將字串轉換成小寫                                  |
+| `s.title()`                       | 將每個單字的開頭轉成大寫                          |
+| `s.capitalize()`                  | 只將整個字串的第一個字元轉成大寫                  |
+| `s.strip()`                       | 移除字串頭尾的空白                                |
+| `s.lstrip()`                      | 移除字串左側的空白                                |
+| `s.rstrip()`                      | 移除字串右側的空白                                |
+| `s.strip(chars)`                  | 移除頭尾指定字元                                  |
+| `s.replace(old, new, count)`      | 取代指定字串，count 可限制取代次數                |
+| `s.startswith(x)`                 | 判斷字串是否以 x 開頭                             |
+| `s.endswith(x)`                   | 判斷字串是否以 x 結尾                             |
+| `s.split(sep, maxsplit)`          | 依指定分隔符切割字串，回傳 list                   |
+| `sep.join(iterable)`              | 使用 sep 將多個字串組合成一個字串                 |
+
+常見用法：
+- `upper()` / `lower()`：統一字串大小寫。
+- `strip()`：清除使用者輸入前後多餘的空白。
+- `replace()`：取代指定內容。
+- `startswith()` / `endswith()`：檢查字串開頭或結尾。
+- `split()`：將字串切割成 list。
+- `join()`：將多個字串組合成一個字串。
+- `repr()`：顯示字串的實際表示形式，可以看出隱藏的空白與跳脫字元。
+
+注意事項：
+1. 字串是不可變物件（immutable），以上方法不會直接修改原字串，而是回傳新結果。
+2. `strip()` 預設移除頭尾空白，不會移除字串中間的空白。
+3. `strip("abc")` 會移除頭尾連續出現的 a、b、c 字元，不是移除整個 "abc" 子字串。
+4. `replace(old, new, count)` 的 count 用來限制取代次數，不指定時會取代所有符合內容。
+5. `startswith()` 和 `endswith()` 可以傳入 tuple，同時檢查多種開頭或結尾。
+6. `split()` 不指定分隔符時，會依連續空白切割，並忽略頭尾空白。
+7. `split(",")` 遇到連續逗號時，會產生空字串。
+8. `join()` 的元素必須是字串，數字需要先使用 `str()` 轉換。
+9. `split()` 與 `join()` 的方向相反：前者切割字串，後者組合字串。
+
+------------------------------------------------------------
+1. 定義字串與清除空白
+------------------------------------------------------------
 """
 
-# 定義示範字串
+# 定義包含前後空白的字串
 s = "  Hello, Python World!  "
-print(repr(s.lstrip()))  # 只去左邊空白，repr 可看出尾端空白
-print(s.strip())         # Hello, Python World!
 
-# text 為不含前後空白的示範字串
+# lstrip()：只移除左側空白
+# repr()：顯示字串的實際表示形式，方便觀察剩餘空白
+print(repr(s.lstrip()))
+
+# rstrip()：只移除右側空白
+print(repr(s.rstrip()))
+
+# strip()：同時移除左右兩側空白
+print(s.strip())
+
+
+"""
+------------------------------------------------------------
+2. 大小寫轉換
+------------------------------------------------------------
+"""
+
+# 定義不含前後空白的示範字串
 text = "Hello, Python World!"
 
-# 大小寫轉換
-# upper() / lower()
-print(text.upper())  # HELLO, PYTHON WORLD!
-print(text.lower())  # hello, python world!
+# upper()：將所有英文字母轉成大寫
+print(text.upper())
 
-# replace(old, new, count)：count 可限制取代次數
-print(text.replace("World", "Taipei"))  # Hello, Python Taipei!
-print(text.replace("l", "L", 2))        # HeLLo, Python World!
+# lower()：將所有英文字母轉成小寫
+print(text.lower())
 
-# startswith() / endswith()：可傳 tuple 同時檢查多個選項
-print(text.startswith("Hello"))     # True
-print(text.endswith(("!", "?")))    # True
-print(text.startswith("python"))    # False（大小寫有差）
+# title()：將每個單字的開頭轉成大寫
+print(text.title())
 
-# split 依分隔字元切成 list
-# split()：依分隔字元切成 list
-print(text.split(", "))       # ['Hello', 'Python World!']
-print("a b  c".split())       # ['a', 'b', 'c']：不給參數時，連續空白視為一個分隔
-print("a,b,,c".split(","))    # ['a', 'b', '', 'c']：連續分隔符會產生空字串
-print("a,b,c".split(",", 1)) # ['a', 'b,c']：maxsplit=1 只切第一次
+# capitalize()：只將整個字串的第一個字元轉成大寫
+print("hello PYTHON WORLD".capitalize())
 
-# join 與 split 相反，把 list 接成字串
-# join()：與 split() 相反，把 list 接成字串
+
+"""
+------------------------------------------------------------
+3. replace()：取代字串
+------------------------------------------------------------
+"""
+
+# replace(old, new)：將指定內容全部取代
+print(text.replace("World", "Taipei"))
+
+# replace(old, new, count)：限制取代次數
+# 只取代前 2 個符合的 l
+print(text.replace("l", "L", 2))
+
+# 原字串不會被修改，replace() 會回傳新字串
+print(text)
+
+
+"""
+------------------------------------------------------------
+4. startswith() / endswith()：判斷開頭與結尾
+------------------------------------------------------------
+"""
+
+# startswith()：判斷字串是否以指定內容開頭
+print(text.startswith("Hello"))
+
+# endswith()：判斷字串是否以指定內容結尾
+print(text.endswith("!"))
+
+# 可以傳入 tuple，一次檢查多種可能的結尾
+print(text.endswith(("!", "?")))
+
+# 英文字母大小寫不同，判斷結果也不同
+print(text.startswith("python"))
+
+
+"""
+------------------------------------------------------------
+5. split()：將字串切割成 list
+------------------------------------------------------------
+"""
+
+# 指定 ", " 作為分隔符
+print(text.split(", "))
+
+# 不指定分隔符時，預設依空白切割
+# 連續空白會視為一個分隔符，頭尾空白也會被忽略
+print("a b  c".split())
+
+# 指定逗號作為分隔符
+# 連續逗號會產生空字串
+print("a,b,,c".split(","))
+
+# maxsplit=1：最多只切割一次
+print("a,b,c".split(",", 1))
+
+# maxsplit=2：最多切割兩次
+print("a,b,c,d".split(",", 2))
+
+
+"""
+------------------------------------------------------------
+6. join()：將多個字串組合起來
+------------------------------------------------------------
+"""
+
+# 定義字串 list
 words = ["Python", "is", "fun"]
-print(" ".join(words))         # Python is fun
-print("-".join(words))         # Python-is-fun
-print(",".join(str(n) for n in [1, 2, 3]))  # 1,2,3
 
-# 組合應用：去除空白、首字大寫後取得乾淨名稱
-# 組合應用：清理 CSV 形式的字串
+# 使用空格將元素組合成一個字串
+print(" ".join(words))
+
+# 使用連字號將元素組合成一個字串
+print("-".join(words))
+
+# 使用逗號將元素組合成一個字串
+print(",".join(words))
+
+# join() 的元素必須是字串
+# 使用 str() 將數字轉成字串後再組合
+print(",".join(str(n) for n in [1, 2, 3]))
+
+
+"""
+------------------------------------------------------------
+7. strip()：指定要移除的字元
+------------------------------------------------------------
+"""
+
+# strip("x")：移除字串頭尾連續出現的 x
+print("xxhixx".strip("x"))
+
+# lstrip("x")：只移除左側連續出現的 x
+print("xxhixx".lstrip("x"))
+
+# rstrip("x")：只移除右側連續出現的 x
+print("xxhixx".rstrip("x"))
+
+# strip("xyz")：移除頭尾連續出現的 x、y、z 任意字元
+# 注意：不是把完整的 "xyz" 當成一組字串移除
+print("xyzHelloxy".strip("xyz"))
+
+
+"""
+------------------------------------------------------------
+8. 組合應用：清理 CSV 形式的字串
+------------------------------------------------------------
+"""
+
+# 原始資料包含多餘空白
 csv = "  alice , bob ,cindy  "
-names = [n.strip().title() for n in csv.split(",")]
-print(names)  # ['Alice', 'Bob', 'Cindy']
 
-# strip 指定要移除的字元
-# strip() 也可指定要去除的字元
-print("xxhixx".strip("x"))  # hi
+# 執行流程：
+# 1. split(",")：依逗號切割字串
+# 2. strip()：移除每個名字前後的空白
+# 3. title()：將名字轉成首字母大寫
+# 4. list comprehension：將處理後的名字組成 list
+names = [n.strip().title() for n in csv.split(",")]
+
+print(names)
+
+
+"""
+------------------------------------------------------------
+9. 組合應用：統一使用者輸入格式
+------------------------------------------------------------
+"""
+
+# 模擬使用者輸入的資料
+user_input = "  Python Developer  "
+
+# strip() 清除前後空白
+# lower() 統一轉成小寫
+clean_input = user_input.strip().lower()
+
+print(clean_input)
+
+
+"""
+------------------------------------------------------------
+10. split() 與 join() 搭配使用
+------------------------------------------------------------
+"""
+
+# 原始字串
+sentence = "Python is easy to learn"
+
+# split()：將句子切割成單字 list
+word_list = sentence.split()
+
+# join()：使用底線重新組合單字
+new_sentence = "_".join(word_list)
+
+print(new_sentence)
+
+
+"""
+------------------------------------------------------------
+11. 字串不可變（Immutable）
+------------------------------------------------------------
+"""
+
+original = "Hello"
+
+# upper() 會回傳新字串，不會直接修改 original
+new_string = original.upper()
+
+print(original)
+print(new_string)
+
+# 如果要保存修改後的內容，需要重新指派
+original = original.upper()
+
+print(original)
+
+
+"""
+------------------------------------------------------------
+12. 記憶重點
+------------------------------------------------------------
+
+大小寫：
+- upper()       -> 全部大寫
+- lower()       -> 全部小寫
+- title()       -> 每個單字開頭大寫
+- capitalize()  -> 整個字串第一個字元大寫
+
+清除空白：
+- strip()       -> 清除左右兩側
+- lstrip()      -> 清除左側
+- rstrip()      -> 清除右側
+
+字串處理：
+- replace()     -> 取代內容
+- startswith()  -> 判斷開頭
+- endswith()    -> 判斷結尾
+- split()       -> 字串切割成 list
+- join()        -> list 內的字串組合成字串
+
+補充：
+- 字串是不可變物件，方法不會直接修改原字串。
+- strip() 指定字元時，是移除頭尾符合字元集合的內容。
+- split() 不指定分隔符時，預設依空白切割。
+- join() 的元素必須是字串。
+- repr() 可以幫助觀察字串中的空白與特殊字元。
+"""

@@ -16,7 +16,7 @@ def fib(n):    # 寫出小於 n 的費波那契數列
     while a < n:
         # 印出目前項；end=' ' 讓數字以空白分隔而不換行
         print(a, end=' ')
-        # 同時更新：a 變為 b，b 變為 a+b（Python 的 tuple 賦值，PHP 需借助暫存變數）
+        # 同時更新：a 變為 b，b 變為 a+b
         a, b = b, a+b
     print()
 
